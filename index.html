@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI赋能各行各业 — 与您共创智能未来</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #e0e6f0;
+            background: #0a0e1a;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ===== UTILITY ===== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #00d4ff;
+            border: 1px solid rgba(0,212,255,0.3);
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0c4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #8892a8;
+            max-width: 640px;
+            margin-bottom: 48px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0a0e1a;
+            background: linear-gradient(135deg, #00d4ff 0%, #7b61ff 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,212,255,0.4);
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #00d4ff;
+            background: transparent;
+            border: 2px solid rgba(0,212,255,0.4);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .btn-outline:hover {
+            background: rgba(0,212,255,0.1);
+            border-color: #00d4ff;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            background: rgba(10,14,26,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d4ff, #7b61ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #8892a8;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: #00d4ff; }
+        .nav-cta {
+            padding: 8px 24px !important;
+            font-size: 0.85rem !important;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(ellipse, rgba(0,212,255,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 60%;
+            height: 120%;
+            background: radial-gradient(ellipse, rgba(123,97,255,0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content { max-width: 560px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #00d4ff;
+            margin-bottom: 24px;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, #00d4ff 0%, #7b61ff 50%, #ff6b9d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #8892a8;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-graphic {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 1;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(123,97,255,0.05));
+            border: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-graphic::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px),
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px);
+        }
+        .hero-icon {
+            font-size: 5rem;
+            opacity: 0.6;
+        }
+        .hero-graphic-label {
+            font-size: 0.85rem;
+            color: #5a6478;
+            letter-spacing: 2px;
+        }
+        /* Floating cards around hero graphic */
+        .float-card {
+            position: absolute;
+            background: rgba(15,20,35,0.9);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 16px 20px;
+            backdrop-filter: blur(10px);
+            animation: float 6s ease-in-out infinite;
+        }
+        .float-card:nth-child(2) { top: 8%; right: -10%; animation-delay: -1s; }
+        .float-card:nth-child(3) { bottom: 15%; left: -12%; animation-delay: -3s; }
+        .float-card:nth-child(4) { top: 50%; right: -15%; animation-delay: -4.5s; }
+        .float-card .fc-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .float-card .fc-label { font-size: 0.75rem; color: #8892a8; }
+        .float-card .fc-value { font-size: 1rem; font-weight: 700; color: #e0e6f0; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="container">
+        <a href="#" class="nav-logo">🤖 AI 赋能</a>
+        <div class="nav-links">
+            <a href="#cases">案例</a>
+            <a href="#industries">行业</a>
+            <a href="#process">流程</a>
+            <a href="#results">成果</a>
+            <a href="#contact" class="btn-primary nav-cta">预约咨询</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                已赋能 200+ 企业客户
+            </div>
+            <h1>用 AI 重新定义<br><span class="gradient-text">每一个行业的可能</span></h1>
+            <p>我们与客户深度共创，将前沿 AI 技术融入真实业务场景。不是替代，而是赋能——让每个岗位更高效、每个决策更精准、每个业务更智能。</p>
+            <div class="hero-buttons">
+                <a href="#cases" class="btn-primary">查看共创案例 →</a>
+                <a href="#contact" class="btn-outline">预约咨询</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-graphic">
+                <div class="hero-icon">🧠</div>
+                <div class="hero-graphic-label">AI × INDUSTRY</div>
+            </div>
+            <div class="float-card">
+                <div class="fc-icon">⚡</div>
+                <div class="fc-label">效率提升</div>
+                <div class="fc-value">最高 300%</div>
+            </div>
+            <div class="float-card">
+                <div class="fc-icon">🏭</div>
+                <div class="fc-label">覆盖行业</div>
+                <div class="fc-value">12+ 领域</div>
+            </div>
+            <div class="float-card">
+                <div class="fc-icon">🤝</div>
+                <div class="fc-label">共创项目</div>
+                <div class="fc-value">200+ 个</div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ===== VALUE PROPOSITIONS ===== -->
+<style>
+    .value-section { padding: 120px 0; position: relative; }
+    .value-section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(0,212,255,0.2), transparent);
+    }
+    .value-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
+    .value-card {
+        padding: 40px 32px;
+        background: linear-gradient(180deg, rgba(15,20,35,0.8) 0%, rgba(10,14,26,0.4) 100%);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 20px;
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+    .value-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #00d4ff, #7b61ff);
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+    .value-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0,212,255,0.15);
+    }
+    .value-card:hover::before { opacity: 1; }
+    .value-icon {
+        width: 56px; height: 56px;
+        border-radius: 16px;
+        background: rgba(0,212,255,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+    }
+    .value-card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .value-card p {
+        font-size: 0.95rem;
+        color: #8892a8;
+        line-height: 1.7;
+    }
+</style>
+
+<section class="value-section" id="industries">
+    <div class="container">
+        <div style="text-align:center; margin-bottom: 64px;">
+            <span class="section-tag">为什么选择我们</span>
+            <h2 class="section-title" style="max-width:640px; margin: 0 auto 16px;">不只是技术，更是共创伙伴</h2>
+            <p class="section-subtitle" style="margin: 0 auto;">我们不提供千篇一律的方案。每一个项目都是深入客户业务、量身打造的 AI 落地实践。</p>
+        </div>
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="value-icon">🎯</div>
+                <h3>场景驱动</h3>
+                <p>不从技术出发，而从真实业务痛点出发。先理解你的行业、你的流程，再设计 AI 解决方案。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>深度共创</h3>
+                <p>与你的团队并肩作战，不做甲乙方。从需求挖掘到落地验证，全程协同推进。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">📊</div>
+                <h3>结果可量化</h3>
+                <p>每个项目都有清晰的 ROI 衡量标准。效率提升、成本降低、体验改善——用数据说话。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🔧</div>
+                <h3>渐进式落地</h3>
+                <p>不需要推翻现有系统。从单点突破到全面赋能，降低转型风险和成本。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🧠</div>
+                <h3>知识沉淀</h3>
+                <p>共创过程即培训过程。项目交付后，你的团队也具备 AI 应用能力和思维方式。</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🔒</div>
+                <h3>数据安全</h3>
+                <p>严格遵循数据安全标准，支持私有化部署。你的业务数据，始终在你的掌控之中。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CASE STUDIES ===== -->
+<style>
+    .cases-section { padding: 120px 0; }
+    .cases-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+    .case-card {
+        background: linear-gradient(180deg, rgba(15,20,35,0.9) 0%, rgba(10,14,26,0.6) 100%);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s;
+    }
+    .case-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0,212,255,0.15);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .case-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(123,97,255,0.06));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .case-media .placeholder-icon { font-size: 3rem; opacity: 0.5; }
+    .case-media .placeholder-text {
+        position: absolute;
+        bottom: 12px;
+        right: 16px;
+        font-size: 0.7rem;
+        color: #5a6478;
+        background: rgba(0,0,0,0.4);
+        padding: 4px 10px;
+        border-radius: 6px;
+    }
+    .video-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        background: rgba(255,59,48,0.9);
+        border-radius: 8px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: white;
+    }
+    .play-button {
+        position: absolute;
+        width: 56px; height: 56px;
+        background: rgba(255,255,255,0.15);
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+    }
+    .play-button:hover {
+        background: rgba(0,212,255,0.3);
+        border-color: #00d4ff;
+        transform: scale(1.1);
+    }
+    .case-body { padding: 28px 32px 32px; }
+    .case-industry {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #00d4ff;
+        margin-bottom: 12px;
+    }
+    .case-body h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 12px;
+        line-height: 1.4;
+    }
+    .case-body p {
+        font-size: 0.9rem;
+        color: #8892a8;
+        margin-bottom: 20px;
+        line-height: 1.7;
+    }
+    .case-metrics {
+        display: flex;
+        gap: 24px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .case-metric .cm-value {
+        font-size: 1.4rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #00d4ff, #7b61ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .case-metric .cm-label {
+        font-size: 0.75rem;
+        color: #5a6478;
+        margin-top: 2px;
+    }
+    .case-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #00d4ff;
+        margin-top: 16px;
+        transition: gap 0.3s;
+    }
+    .case-link:hover { gap: 12px; }
+</style>
+
+<section class="cases-section" id="cases">
+    <div class="container">
+        <div style="text-align:center; margin-bottom: 64px;">
+            <span class="section-tag">共创案例</span>
+            <h2 class="section-title" style="max-width:640px; margin: 0 auto 16px;">每一个案例，都是真实的蜕变</h2>
+            <p class="section-subtitle" style="margin: 0 auto;">以下是我们与不同行业客户深度共创的代表性案例。每一个成果，都经过实战验证。</p>
+        </div>
+        <div class="cases-grid">
+            <!-- Case 1: Manufacturing -->
+            <div class="case-card">
+                <div class="case-media">
+                    <div class="placeholder-icon">🏭</div>
+                    <div class="video-badge">▶ 视频案例</div>
+                    <div class="play-button">▶</div>
+                    <div class="placeholder-text">案例视频 / 图片素材待替换</div>
+                </div>
+                <div class="case-body">
+                    <span class="case-industry">🏭 智能制造</span>
+                    <h3>AI 视觉质检系统 — 某汽车零部件龙头企业</h3>
+                    <p>将 AI 视觉识别技术融入产线质检环节，实现微米级缺陷的实时检测，替代传统人工目检，大幅降低漏检率。</p>
+                    <div class="case-metrics">
+                        <div class="case-metric">
+                            <div class="cm-value">99.7%</div>
+                            <div class="cm-label">检测准确率</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">↓ 85%</div>
+                            <div class="cm-label">漏检率降低</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">3 个月</div>
+                            <div class="cm-label">落地周期</div>
+                        </div>
+                    </div>
+                    <a href="#" class="case-link">查看完整案例 →</a>
+                </div>
+            </div>
+            <!-- Case 2: Healthcare -->
+            <div class="case-card">
+                <div class="case-media">
+                    <div class="placeholder-icon">🏥</div>
+                    <div class="play-button">▶</div>
+                    <div class="placeholder-text">案例视频 / 图片素材待替换</div>
+                </div>
+                <div class="case-body">
+                    <span class="case-industry">🏥 医疗健康</span>
+                    <h3>智能辅助诊断系统 — 某三甲医院集团</h3>
+                    <p>基于医学影像 AI 分析，辅助放射科医生进行早期筛查。结合专家知识库，提供结构化报告建议，缩短阅片时间。</p>
+                    <div class="case-metrics">
+                        <div class="case-metric">
+                            <div class="cm-value">↓ 60%</div>
+                            <div class="cm-label">阅片时间</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">↑ 23%</div>
+                            <div class="cm-label">早筛发现率</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">5 家</div>
+                            <div class="cm-label">已推广医院</div>
+                        </div>
+                    </div>
+                    <a href="#" class="case-link">查看完整案例 →</a>
+                </div>
+            </div>
+            <!-- Case 3: Retail -->
+            <div class="case-card">
+                <div class="case-media">
+                    <div class="placeholder-icon">🛒</div>
+                    <div class="video-badge">▶ 视频案例</div>
+                    <div class="play-button">▶</div>
+                    <div class="placeholder-text">案例视频 / 图片素材待替换</div>
+                </div>
+                <div class="case-body">
+                    <span class="case-industry">🛒 新零售</span>
+                    <h3>AI 智能选品与库存优化 — 某连锁零售品牌</h3>
+                    <p>基于消费者行为数据和市场趋势，AI 系统自动生成选品建议和补货方案，将库存周转效率提升至行业领先水平。</p>
+                    <div class="case-metrics">
+                        <div class="case-metric">
+                            <div class="cm-value">↓ 40%</div>
+                            <div class="cm-label">库存积压</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">↑ 18%</div>
+                            <div class="cm-label">销售转化</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">500+</div>
+                            <div class="cm-label">覆盖门店</div>
+                        </div>
+                    </div>
+                    <a href="#" class="case-link">查看完整案例 →</a>
+                </div>
+            </div>
+            <!-- Case 4: Finance -->
+            <div class="case-card">
+                <div class="case-media">
+                    <div class="placeholder-icon">🏦</div>
+                    <div class="play-button">▶</div>
+                    <div class="placeholder-text">案例视频 / 图片素材待替换</div>
+                </div>
+                <div class="case-body">
+                    <span class="case-industry">🏦 金融服务</span>
+                    <h3>智能风控与反欺诈引擎 — 某城商行</h3>
+                    <p>构建实时交易风险评估模型，结合行为分析和知识图谱技术，在毫秒级完成风险判定，有效拦截欺诈交易。</p>
+                    <div class="case-metrics">
+                        <div class="case-metric">
+                            <div class="cm-value">↑ 92%</div>
+                            <div class="cm-label">欺诈识别率</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">< 50ms</div>
+                            <div class="cm-label">响应时间</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="cm-value">¥2.3亿</div>
+                            <div class="cm-label">年度止损</div>
+                        </div>
+                    </div>
+                    <a href="#" class="case-link">查看完整案例 →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCESS SECTION ===== -->
+<style>
+    .process-section {
+        padding: 120px 0;
+        position: relative;
+        background: linear-gradient(180deg, rgba(0,212,255,0.02) 0%, transparent 100%);
+    }
+    .process-section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(0,212,255,0.2), transparent);
+    }
+    .process-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        position: relative;
+    }
+    .process-steps::before {
+        content: '';
+        position: absolute;
+        top: 44px;
+        left: 12.5%;
+        right: 12.5%;
+        height: 2px;
+        background: linear-gradient(90deg, #00d4ff, #7b61ff, #ff6b9d, #00d4ff);
+        opacity: 0.3;
+    }
+    .process-step {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+    }
+    .step-number {
+        width: 56px; height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #00d4ff, #7b61ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: 900;
+        color: #0a0e1a;
+        margin: 0 auto 20px;
+        box-shadow: 0 0 30px rgba(0,212,255,0.3);
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 12px; }
+    .process-step h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+    }
+    .process-step p {
+        font-size: 0.85rem;
+        color: #8892a8;
+        line-height: 1.6;
+        padding: 0 8px;
+    }
+
+    /* ===== STATS SECTION ===== */
+    .stats-section {
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    .stats-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(0,212,255,0.04), rgba(123,97,255,0.04));
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+        position: relative;
+        z-index: 1;
+    }
+    .stat-item { text-align: center; }
+    .stat-value {
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #00d4ff, #7b61ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+    }
+    .stat-label {
+        font-size: 0.9rem;
+        color: #8892a8;
+    }
+</style>
+
+<section class="process-section" id="process">
+    <div class="container">
+        <div style="text-align:center; margin-bottom: 64px;">
+            <span class="section-tag">共创流程</span>
+            <h2 class="section-title" style="max-width:640px; margin: 0 auto 16px;">四步走，从探索到落地</h2>
+            <p class="section-subtitle" style="margin: 0 auto;">我们的共创模式，确保每一步都有清晰的目标和可验证的成果。</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <div class="step-icon">🔍</div>
+                <h3>业务诊断</h3>
+                <p>深入了解业务场景和痛点，识别 AI 赋能的最佳切入点</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <div class="step-icon">🧪</div>
+                <h3>方案共创</h3>
+                <p>与业务团队共同设计解决方案，快速搭建 MVP 验证可行性</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <div class="step-icon">🚀</div>
+                <h3>落地实施</h3>
+                <p>敏捷交付、持续迭代，在真实场景中打磨产品至生产可用</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <div class="step-icon">📈</div>
+                <h3>规模推广</h3>
+                <p>复制成功经验，扩展至更多业务线和场景，持续创造价值</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section" id="results">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">200+</div>
+                <div class="stat-label">共创企业客户</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">12+</div>
+                <div class="stat-label">覆盖行业领域</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">95%</div>
+                <div class="stat-label">客户续约率</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">300%</div>
+                <div class="stat-label">平均效率提升</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<style>
+    .testimonials-section {
+        padding: 120px 0;
+        position: relative;
+    }
+    .testimonials-section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(0,212,255,0.2), transparent);
+    }
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+    .testimonial-card {
+        padding: 36px 28px;
+        background: rgba(15,20,35,0.6);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 20px;
+        transition: all 0.4s;
+    }
+    .testimonial-card:hover {
+        border-color: rgba(0,212,255,0.15);
+        transform: translateY(-3px);
+    }
+    .testimonial-stars {
+        color: #fbbf24;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+    }
+    .testimonial-card blockquote {
+        font-size: 0.95rem;
+        color: #c0c8d8;
+        line-height: 1.8;
+        margin-bottom: 24px;
+        font-style: italic;
+    }
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .author-avatar {
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #00d4ff, #7b61ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0a0e1a;
+    }
+    .author-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #e0e6f0;
+    }
+    .author-title {
+        font-size: 0.75rem;
+        color: #5a6478;
+    }
+
+    /* ===== INDUSTRY ICONS ===== */
+    .industry-section {
+        padding: 80px 0;
+        position: relative;
+    }
+    .industry-section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    }
+    .industry-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 48px;
+        opacity: 0.5;
+    }
+    .industry-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        color: #5a6478;
+        transition: all 0.3s;
+    }
+    .industry-item:hover { opacity: 1; color: #8892a8; }
+    .industry-item .ind-icon { font-size: 2rem; }
+</style>
+
+<section class="testimonials-section">
+    <div class="container">
+        <div style="text-align:center; margin-bottom: 64px;">
+            <span class="section-tag">客户评价</span>
+            <h2 class="section-title" style="max-width:640px; margin: 0 auto 16px;">他们这样评价我们</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <blockquote>"以前以为 AI 是大公司的专利，合作之后才发现，原来我们传统制造业也能这么快地用上。质检效率的提升是看得见的。"</blockquote>
+                <div class="testimonial-author">
+                    <div class="author-avatar">张</div>
+                    <div>
+                        <div class="author-name">张总工程师</div>
+                        <div class="author-title">某汽车零部件集团 · 生产副总</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <blockquote>"最打动我的是共创模式。不是丢个方案让我们自己消化，而是和我们的医生团队一起泡在科室里打磨，这才是真落地。"</blockquote>
+                <div class="testimonial-author">
+                    <div class="author-avatar">李</div>
+                    <div>
+                        <div class="author-name">李院长</div>
+                        <div class="author-title">某三甲医院 · 信息科主任</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <blockquote>"库存周转率提升了 35%，这对我们零售行业来说是实实在在的利润。而且整个团队也学会了用数据思维做决策。"</blockquote>
+                <div class="testimonial-author">
+                    <div class="author-avatar">王</div>
+                    <div>
+                        <div class="author-name">王总监</div>
+                        <div class="author-title">某连锁零售品牌 · 运营总监</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Industry Icons -->
+<section class="industry-section">
+    <div class="container">
+        <p style="text-align:center; font-size:0.85rem; color:#5a6478; margin-bottom:32px; letter-spacing: 2px;">已覆盖行业</p>
+        <div class="industry-row">
+            <div class="industry-item"><span class="ind-icon">🏭</span>制造业</div>
+            <div class="industry-item"><span class="ind-icon">🏥</span>医疗</div>
+            <div class="industry-item"><span class="ind-icon">🛒</span>零售</div>
+            <div class="industry-item"><span class="ind-icon">🏦</span>金融</div>
+            <div class="industry-item"><span class="ind-icon">🚚</span>物流</div>
+            <div class="industry-item"><span class="ind-icon">🏗️</span>建筑</div>
+            <div class="industry-item"><span class="ind-icon">🎓</span>教育</div>
+            <div class="industry-item"><span class="ind-icon">⚡</span>能源</div>
+            <div class="industry-item"><span class="ind-icon">🌾</span>农业</div>
+            <div class="industry-item"><span class="ind-icon">🏨</span>酒店</div>
+            <div class="industry-item"><span class="ind-icon">📱</span>通信</div>
+            <div class="industry-item"><span class="ind-icon">🏛️</span>政务</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA & FOOTER ===== -->
+<style>
+    .cta-section {
+        padding: 120px 0;
+        position: relative;
+        text-align: center;
+        overflow: hidden;
+    }
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, rgba(0,212,255,0.06) 0%, transparent 70%);
+    }
+    .cta-content {
+        position: relative;
+        z-index: 1;
+    }
+    .cta-content h2 {
+        font-size: 2.8rem;
+        font-weight: 900;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #ffffff 0%, #a0c4ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .cta-content p {
+        font-size: 1.1rem;
+        color: #8892a8;
+        max-width: 520px;
+        margin: 0 auto 40px;
+        line-height: 1.8;
+    }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-info {
+        display: flex;
+        justify-content: center;
+        gap: 48px;
+        margin-top: 48px;
+        flex-wrap: wrap;
+    }
+    .cta-info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: #5a6478;
+    }
+    .cta-info-item span { font-size: 1.1rem; }
+
+    /* Footer */
+    footer {
+        padding: 48px 0;
+        border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .footer-logo {
+        font-size: 1rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #00d4ff, #7b61ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+        font-size: 0.8rem;
+        color: #5a6478;
+        transition: color 0.3s;
+    }
+    .footer-links a:hover { color: #00d4ff; }
+    .footer-copy {
+        font-size: 0.75rem;
+        color: #3a4258;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+        .hero .container { grid-template-columns: 1fr; text-align: center; }
+        .hero-content { max-width: 100%; }
+        .hero-buttons { justify-content: center; }
+        .hero-visual { display: none; }
+        .value-grid { grid-template-columns: repeat(2, 1fr); }
+        .cases-grid { grid-template-columns: 1fr; }
+        .process-steps { grid-template-columns: repeat(2, 1fr); }
+        .process-steps::before { display: none; }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .testimonials-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+        .hero h1 { font-size: 2.2rem; }
+        .section-title { font-size: 1.8rem; }
+        .value-grid { grid-template-columns: 1fr; }
+        .process-steps { grid-template-columns: 1fr; }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat-value { font-size: 2.2rem; }
+        .cta-content h2 { font-size: 2rem; }
+        .nav-links a:not(.btn-primary) { display: none; }
+        .industry-row { gap: 24px; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+
+<section class="cta-section" id="contact">
+    <div class="container">
+        <div class="cta-content">
+            <span class="section-tag">开始共创</span>
+            <h2>让 AI 成为你的竞争力</h2>
+            <p>无论你身处哪个行业，AI 都能找到赋能的切入点。预约一次免费的业务诊断，让我们一起发现可能性。</p>
+            <div class="cta-buttons">
+                <a href="mailto:contact@ai-empower.com" class="btn-primary">📧 预约免费诊断</a>
+                <a href="#cases" class="btn-outline">查看更多案例</a>
+            </div>
+            <div class="cta-info">
+                <div class="cta-info-item"><span>📞</span> 400-XXX-XXXX</div>
+                <div class="cta-info-item"><span>📧</span> contact@ai-empower.com</div>
+                <div class="cta-info-item"><span>📍</span> 北京 · 上海 · 深圳</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">🤖 AI 赋能各行各业</div>
+            <div class="footer-links">
+                <a href="#cases">案例</a>
+                <a href="#industries">关于我们</a>
+                <a href="#process">合作流程</a>
+                <a href="#contact">联系我们</a>
+                <a href="#">隐私政策</a>
+            </div>
+            <div class="footer-copy">© 2026 AI 赋能各行各业. All rights reserved.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scroll Animation Script -->
+<script>
+    // Fade-in on scroll
+    document.addEventListener('DOMContentLoaded', () => {
+        const targets = document.querySelectorAll(
+            '.value-card, .case-card, .process-step, .stat-item, .testimonial-card'
+        );
+        targets.forEach(el => el.classList.add('fade-in'));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        targets.forEach(el => observer.observe(el));
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Counter animation for stats
+    const animateCounter = (el, target) => {
+        let current = 0;
+        const increment = target / 60;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            el.textContent = el.dataset.prefix + Math.floor(current) + el.dataset.suffix;
+        }, 16);
+    };
+</script>
+
+</body>
+</html>
